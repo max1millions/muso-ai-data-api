@@ -29,6 +29,7 @@ jobs:
       - name: Delete merged cursor/* branches
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: |
           set -euo pipefail
@@ -51,7 +52,7 @@ jobs:
             esac
           fi
 
-          DEFAULT=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
+          DEFAULT="${{ github.event.repository.default_branch }}"
           echo "default=${DEFAULT} dry_run=${DRY_RUN}"
 
           while read -r branch; do
