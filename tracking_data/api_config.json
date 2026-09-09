@@ -1,11 +1,11 @@
 {
   "enabled": true,
-  "daily_limit": 1000,
+  "rate_limit_per_min": 300,
+  "rate_limit_rps": 5,
   "warning_thresholds": [
     80,
     90,
     95
   ],
-  "enforce_limit": true,
-  "reset_hour": 0
+  "enforce_limit": true
 }

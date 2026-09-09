@@ -4,6 +4,7 @@ Use this to easily enable/disable tracking and adjust limits.
 """
 
 import sys
+from datetime import datetime
 from request_tracker import get_tracker, disable_tracking, enable_tracking, print_api_status
 
 def show_current_config():
@@ -15,7 +16,7 @@ def show_current_config():
     print("Current API Configuration:")
     print("=" * 30)
     print(f"Enabled: {config.get('enabled', 'Unknown')}")
-    print(f"Daily Limit: {config.get('daily_limit', 'Unknown')}")
+    print(f"Per-minute limit: {config.get('rate_limit_per_min', config.get('daily_limit', 'Unknown'))}")
     print(f"Enforce Limit: {config.get('enforce_limit', 'Unknown')}")
     print(f"Warning Thresholds: {config.get('warning_thresholds', 'Unknown')}%")
     print(f"Tracking Files Location: {tracking_info['tracking_directory']}")
@@ -30,7 +31,7 @@ def configure_for_commercial():
     disable_tracking()
     print("\n✅ Commercial configuration complete!")
     print("   - Request tracking disabled")
-    print("   - No daily limits enforced")
+    print("   - No per-minute limits enforced")
     print("   - Scripts will run without request checks")
 
 def configure_for_developer():
@@ -40,9 +41,9 @@ def configure_for_developer():
     # Ask for daily limit
     while True:
         try:
-            limit = input("Enter daily request limit (default 1000): ").strip()
+            limit = input("Enter per-minute request limit (default 300): ").strip()
             if not limit:
-                limit = 1000
+                limit = 300
             else:
                 limit = int(limit)
             break
@@ -61,15 +62,16 @@ def configure_for_developer():
     
     print(f"\n✅ Developer configuration complete!")
     print(f"   - Request tracking enabled")
-    print(f"   - Daily limit: {limit}")
+    print(f"   - Per-minute limit: {limit}")
     print(f"   - Enforcement: {'Strict' if tracker.config['enforce_limit'] else 'Warning only'}")
 
 def reset_usage():
     """Reset current day's usage count."""
     tracker = get_tracker()
     tracker.usage_data['requests_made'] = 0
+    tracker.usage_data['minute'] = datetime.now().strftime("%Y-%m-%dT%H:%M")
     tracker._save_usage_data(tracker.usage_data)
-    print("✅ Usage count reset to 0")
+    print("Usage count reset to 0")
 
 def main():
     print("MUSO.ai API Configuration Manager")
@@ -99,7 +101,7 @@ def main():
         print("1. Show current configuration")
         print("2. Configure for commercial account (disable tracking)")
         print("3. Configure for developer account (enable tracking)")
-        print("4. Reset today's usage count")
+        print("4. Reset this minute's usage count")
         print("5. Exit")
         
         choice = input("\nSelect option (1-5): ").strip()

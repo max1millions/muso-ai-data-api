@@ -4,7 +4,7 @@ import pprint
 import time
 import os
 from dotenv import load_dotenv
-from request_tracker import record_api_request, can_make_api_request
+from request_tracker import record_api_request, can_make_api_request, record_api_rate_limited
 
 # Load environment variables from .env file
 load_dotenv()
@@ -44,10 +44,11 @@ def _search(keyword, api_key, search_type):
         try:
             response = requests.post(url, headers=headers, json=payload)
             response.raise_for_status()
-            record_api_request(1, "search")
+            record_api_request(1, "search", headers=response.headers)
             return response.json()
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     wait_time = min(2 ** retries, 60)

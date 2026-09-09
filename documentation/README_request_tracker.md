@@ -2,7 +2,7 @@
 
 ## Overview
 
-Core module responsible for tracking daily MUSO.ai API usage. Every other module imports from this file to check quota availability before making requests and to record each successful call. State is persisted to disk so counts survive script restarts.
+Core module responsible for tracking per-minute MUSO.ai API throughput. Every other module imports from this file to check quota availability before making requests and to record each successful call. Billed spend is forwarded to the RightsTune `muso_api_*` tables when the parent repo is present. State is persisted to disk so counts survive script restarts.
 
 This module is a **library** — it is not run directly.
 

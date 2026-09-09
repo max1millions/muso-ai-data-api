@@ -32,7 +32,7 @@ if not API_KEY:
 # Import the search functionality
 from search_name import search_artist, search_organization
 # Import request tracking
-from request_tracker import record_api_request, can_make_api_request, print_api_status
+from request_tracker import record_api_request, can_make_api_request, print_api_status, record_api_rate_limited
 
 def get_profile_details(muso_id: str, api_key: str) -> Dict[str, Any]:
     """
@@ -71,12 +71,13 @@ def get_profile_details(muso_id: str, api_key: str) -> Dict[str, Any]:
             response.raise_for_status()
             
             # Record successful request
-            record_api_request(1, "profile_details")
+            record_api_request(1, "profile_details", headers=response.headers)
             
             return response.json()
         except requests.exceptions.HTTPError as e:
             # Check if it's a rate limit error (HTTP 429)
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     # Wait with exponential backoff

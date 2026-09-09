@@ -29,7 +29,7 @@ API_KEY = os.getenv("MUSO_API_KEY")
 if not API_KEY:
     raise ValueError("MUSO_API_KEY not found in environment variables. Please check your .env file.")
 
-from request_tracker import record_api_request, can_make_api_request, print_api_status
+from request_tracker import record_api_request, can_make_api_request, print_api_status, record_api_rate_limited
 
 
 def get_roles(api_key: str, limit: int = 20, offset: int = 0) -> Dict[str, Any]:
@@ -60,10 +60,11 @@ def get_roles(api_key: str, limit: int = 20, offset: int = 0) -> Dict[str, Any]:
             response.raise_for_status()
 
             # Record successful request
-            record_api_request(1, "list_roles")
+            record_api_request(1, "list_roles", headers=response.headers)
             return response.json()
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     wait_time = 2 ** retries

@@ -38,7 +38,7 @@ if not API_KEY:
 # Import the artist search functionality
 from search_name import search_artist
 # Import request tracking
-from request_tracker import record_api_request, can_make_api_request, print_api_status
+from request_tracker import record_api_request, can_make_api_request, print_api_status, record_api_rate_limited
 
 
 
@@ -79,12 +79,13 @@ def get_track_details(track_id: str, api_key: str) -> Dict[str, Any]:
             response.raise_for_status()
             
             # Record successful request
-            record_api_request(1, "track_details")
+            record_api_request(1, "track_details", headers=response.headers)
             
             return response.json()
         except requests.exceptions.HTTPError as e:
             # Check if it's a rate limit error (HTTP 429)
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     # Wait with exponential backoff
@@ -137,10 +138,12 @@ def get_profile_credits(muso_id: str, api_key: str, limit: int = 20, offset: int
             # Make the GET request
             response = requests.get(url, headers=headers, params=params)
             response.raise_for_status()
+            record_api_request(1, "profile_credits", headers=response.headers)
             return response.json()
         except requests.exceptions.HTTPError as e:
             # Check if it's a rate limit error (HTTP 429)
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     # Wait with exponential backoff
@@ -307,10 +310,11 @@ def get_track_by_isrc(isrc: str, api_key: str) -> Optional[Dict[str, Any]]:
                 print(f"ISRC endpoint returned 400 Bad Request — check ISRC format: {isrc}")
                 return None
             response.raise_for_status()
-            record_api_request(1, "track_isrc")
+            record_api_request(1, "track_isrc", headers=response.headers)
             return response.json()
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 429:
+                record_api_rate_limited(1, headers=e.response.headers)
                 retries += 1
                 if retries <= max_retries:
                     wait_time = 2 ** retries
