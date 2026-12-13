@@ -27,7 +27,7 @@ A Python toolkit for interacting with the [MUSO.ai](https://muso.ai) API (v4). P
 Install dependencies:
 
 ```bash
-pip install requests python-dotenv
+uv sync
 ```
 
 ---

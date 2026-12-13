@@ -1,0 +1,12 @@
+[project]
+name = "muso-ai-data-api"
+version = "0.1.0"
+description = "Standalone CLI modules for the MUSO.ai Data API v4"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv==1.2.2",
+    "requests",
+]
+
+[tool.uv]
+package = false
