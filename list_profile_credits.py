@@ -8,7 +8,7 @@ and shows each credit's track title, release, label, and role(s), with an
 optional full JSON dump.
 
 Usage:
-    python list_profile_credits.py
+    uv run python list_profile_credits.py
 
 Dependencies:
     - MUSO_API_KEY in .env

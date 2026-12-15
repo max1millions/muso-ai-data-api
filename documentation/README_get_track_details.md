@@ -111,7 +111,7 @@ Parses profile search results into `(muso_id, name, additional_info)` tuples (sa
 ## CLI Usage
 
 ```bash
-python3 get_track_details.py
+uv run python get_track_details.py
 ```
 
 **Interactive flow:**

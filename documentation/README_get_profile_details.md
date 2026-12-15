@@ -91,14 +91,14 @@ A string is treated as a profile ID if it:
 Pass an artist name or profile ID as a command-line argument:
 
 ```bash
-python3 get_profile_details.py "Dampszn"
-python3 get_profile_details.py abc123profileid456
+uv run python get_profile_details.py "Dampszn"
+uv run python get_profile_details.py abc123profileid456
 ```
 
 Or run interactively:
 
 ```bash
-python3 get_profile_details.py
+uv run python get_profile_details.py
 # Prompts: Enter artist/performer name or Profile ID
 ```
 

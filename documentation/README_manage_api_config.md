@@ -13,7 +13,7 @@ See also: [README_API_TRACKING.md](README_API_TRACKING.md) for the full tracking
 Run with a command argument for direct execution, or without arguments for interactive mode.
 
 ```bash
-python3 manage_api_config.py <command>
+uv run python manage_api_config.py <command>
 ```
 
 | Command | Description |
@@ -59,7 +59,7 @@ Tracking Files Location: /path/to/tracking_data
 Calls `disable_tracking()` and prints a confirmation message. No requests will be checked or blocked after this.
 
 ```bash
-python3 manage_api_config.py commercial
+uv run python manage_api_config.py commercial
 # ✅ Commercial configuration complete!
 #    - Request tracking disabled
 #    - No daily limits enforced
@@ -73,7 +73,7 @@ python3 manage_api_config.py commercial
 Prompts for a daily limit (default: 1000) and whether to enforce it strictly, then calls `enable_tracking()` and saves the enforcement flag.
 
 ```bash
-python3 manage_api_config.py developer
+uv run python manage_api_config.py developer
 # Enter daily request limit (default 1000): 1000
 # Enforce limit strictly? (y/n, default y): y
 # ✅ Developer configuration complete!
@@ -89,7 +89,7 @@ python3 manage_api_config.py developer
 Sets `requests_made` to 0 in the usage file without changing the config.
 
 ```bash
-python3 manage_api_config.py reset
+uv run python manage_api_config.py reset
 # ✅ Usage count reset to 0
 ```
 
@@ -118,24 +118,24 @@ Options:
 **Initial setup (first time):**
 
 ```bash
-python3 manage_api_config.py developer
+uv run python manage_api_config.py developer
 # Set limit to 1000, enforce strictly
 ```
 
 **Check status before a large run:**
 
 ```bash
-python3 manage_api_config.py status
+uv run python manage_api_config.py status
 ```
 
 **After upgrading to a commercial MUSO.ai account:**
 
 ```bash
-python3 manage_api_config.py commercial
+uv run python manage_api_config.py commercial
 ```
 
 **If counter gets corrupted mid-day:**
 
 ```bash
-python3 manage_api_config.py reset
+uv run python manage_api_config.py reset
 ```

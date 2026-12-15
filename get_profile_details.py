@@ -7,7 +7,7 @@ Enter a profile ID or search by name. Shows bio, IPI numbers, social links,
 group memberships, and credit stats, with an optional full JSON dump.
 
 Usage:
-    python get_profile_details.py [profile_id_or_name]
+    uv run python get_profile_details.py [profile_id_or_name]
 
 Dependencies:
     - MUSO_API_KEY in .env

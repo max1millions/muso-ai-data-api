@@ -78,7 +78,7 @@ Total Roles Available: 82
 ## CLI Usage
 
 ```bash
-python3 get_list_roles.py
+uv run python get_list_roles.py
 ```
 
 **Interactive flow:**

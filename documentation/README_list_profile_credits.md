@@ -82,7 +82,7 @@ Prints a numbered summary of credits, capped at `max_items`.
 ## CLI Usage
 
 ```bash
-python3 list_profile_credits.py
+uv run python list_profile_credits.py
 ```
 
 **Interactive flow:**

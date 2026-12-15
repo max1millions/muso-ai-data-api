@@ -13,7 +13,7 @@ Shows ISRCs, release info, credited artists, and streaming URLs,
 with an optional full JSON dump.
 
 Usage:
-    python get_track_details.py
+    uv run python get_track_details.py
 
 Dependencies:
     - MUSO_API_KEY in .env

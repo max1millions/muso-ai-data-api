@@ -81,7 +81,7 @@ Core search function used by all other modules.
 Run directly to search interactively:
 
 ```bash
-python3 search_name.py
+uv run python search_name.py
 ```
 
 ```

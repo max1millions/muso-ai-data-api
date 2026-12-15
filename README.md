@@ -49,7 +49,7 @@ MUSO_API_KEY=your_actual_api_key_here
 3. (Optional) Configure request tracking for developer accounts:
 
 ```bash
-python3 manage_api_config.py developer
+uv run python manage_api_config.py developer
 ```
 
 ---
@@ -107,46 +107,46 @@ MUSO.AI-DATA-API/
 ### Search for an artist
 
 ```bash
-python3 search_name.py
+uv run python search_name.py
 # Prompts: Enter artist name to search
 ```
 
 ### Get full profile details
 
 ```bash
-python3 get_profile_details.py "Dampszn"
+uv run python get_profile_details.py "Dampszn"
 # or pass profile ID directly
-python3 get_profile_details.py abc123profileid
+uv run python get_profile_details.py abc123profileid
 ```
 
 ### Get track details
 
 ```bash
-python3 get_track_details.py
+uv run python get_track_details.py
 # Interactive: choose search by track ID, title, or artist + title
 ```
 
 ### List credits for a profile
 
 ```bash
-python3 list_profile_credits.py
+uv run python list_profile_credits.py
 # Interactive: enter profile ID or search by name
 ```
 
 ### List all MUSO.ai roles
 
 ```bash
-python3 get_list_roles.py
+uv run python get_list_roles.py
 # Fetches all parent/child credit roles with optional full JSON output
 ```
 
 ### Manage API quota config
 
 ```bash
-python3 manage_api_config.py status       # View current quota and usage
-python3 manage_api_config.py developer    # Configure for developer account (1000 req/day)
-python3 manage_api_config.py commercial   # Disable tracking for unlimited accounts
-python3 manage_api_config.py reset        # Reset today's request counter
+uv run python manage_api_config.py status       # View current quota and usage
+uv run python manage_api_config.py developer    # Configure for developer account (1000 req/day)
+uv run python manage_api_config.py commercial   # Disable tracking for unlimited accounts
+uv run python manage_api_config.py reset        # Reset today's request counter
 ```
 
 ---

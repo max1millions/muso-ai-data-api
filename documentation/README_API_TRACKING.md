@@ -7,22 +7,22 @@ This system provides intelligent request tracking and management for MUSO.ai API
 ### For Developer Accounts (1000 requests/day limit):
 ```bash
 # Check current API status
-python3 manage_api_config.py status
+uv run python manage_api_config.py status
 
 # Run script with safe delays and monitoring
-python3 run_with_delay.py "Artist Name"
+uv run python run_with_delay.py "Artist Name"
 
 # Configure tracking for your account
-python3 manage_api_config.py developer
+uv run python manage_api_config.py developer
 ```
 
 ### For Commercial Accounts (unlimited requests):
 ```bash
 # Disable tracking once you get commercial access
-python3 manage_api_config.py commercial
+uv run python manage_api_config.py commercial
 
 # Then run scripts normally without delays
-python3 print_recording_writer.py "Artist Name"
+uv run python print_recording_writer.py "Artist Name"
 ```
 
 ## 📊 Features
@@ -62,19 +62,19 @@ python3 print_recording_writer.py "Artist Name"
 
 ### Initial Setup (Developer Account):
 ```bash
-python3 manage_api_config.py developer
+uv run python manage_api_config.py developer
 # Enter daily limit: 1000
 # Enforce limit strictly? y
 ```
 
 ### Switch to Commercial:
 ```bash
-python3 manage_api_config.py commercial
+uv run python manage_api_config.py commercial
 ```
 
 ### Check Status Anytime:
 ```bash
-python3 manage_api_config.py status
+uv run python manage_api_config.py status
 ```
 
 ## 🏃‍♂️ Running Scripts
@@ -82,22 +82,22 @@ python3 manage_api_config.py status
 ### Option 1: Safe Runner (Recommended for Developer Accounts)
 ```bash
 # With 5-minute delay (default)
-python3 run_with_delay.py "Dampszn"
+uv run python run_with_delay.py "Dampszn"
 
 # With custom delay
-python3 run_with_delay.py "Dampszn" 10
+uv run python run_with_delay.py "Dampszn" 10
 
 # No delay
-python3 run_with_delay.py "Dampszn" 0
+uv run python run_with_delay.py "Dampszn" 0
 
 # Just check status
-python3 run_with_delay.py "Dampszn" 0
+uv run python run_with_delay.py "Dampszn" 0
 # Then type 's' when prompted
 ```
 
 ### Option 2: Direct Run
 ```bash
-python3 print_recording_writer.py "Dampszn"
+uv run python print_recording_writer.py "Dampszn"
 ```
 
 ## 📈 Request Estimation
@@ -155,9 +155,9 @@ Edit `api_config.json`:
 ## 🚨 Troubleshooting
 
 ### Rate Limiting Issues:
-1. **Check Status**: `python3 manage_api_config.py status`
-2. **Reset if Needed**: `python3 manage_api_config.py reset`
-3. **Use Safe Runner**: `python3 run_with_delay.py "Artist" 10`
+1. **Check Status**: `uv run python manage_api_config.py status`
+2. **Reset if Needed**: `uv run python manage_api_config.py reset`
+3. **Use Safe Runner**: `uv run python run_with_delay.py "Artist" 10`
 
 ### Script Fails Mid-Process:
 - Check remaining requests before continuing
@@ -165,7 +165,7 @@ Edit `api_config.json`:
 - Consider splitting large artists across multiple days
 
 ### Migration to Commercial:
-1. **Disable Tracking**: `python3 manage_api_config.py commercial`
+1. **Disable Tracking**: `uv run python manage_api_config.py commercial`
 2. **Verify**: Scripts should show "Request tracking disabled"
 3. **Remove Delays**: Use direct script calls
 
@@ -192,14 +192,14 @@ Edit `api_config.json`:
 The system automatically resets at midnight (configurable). You can also manually reset:
 
 ```bash
-python3 manage_api_config.py reset
+uv run python manage_api_config.py reset
 ```
 
 ## 📞 Support
 
 If you encounter issues:
 1. Check `api_config.json` and `api_usage.json` for corruption
-2. Try resetting configuration: `python3 manage_api_config.py developer`
+2. Try resetting configuration: `uv run python manage_api_config.py developer`
 3. Review processing logs for API errors
 4. Ensure API key is valid and active
 
